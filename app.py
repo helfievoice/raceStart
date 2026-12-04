@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, time
 
 import requests
 import streamlit as st
-
+import pandas as pd
 
 # ---------- Step 1: get the playlist ID out of the link ----------
 def get_playlist_id(link):
@@ -98,13 +98,21 @@ if link:
     if start.date() < target_time.date():
         st.caption("Note: that's the day before.")
 
-    st.subheader("Timetable")
-    st.table([
+        st.subheader("Timetable")
+    table = pd.DataFrame([
         {"Start": when.strftime("%H:%M:%S"),
          "Song": f"{'⭐ ' if i == target_index else ''}{t['artist']} – {t['title']}",
          "Length": mmss(t["duration"])}
         for i, (t, when) in enumerate(plan)
     ])
+
+    # Colour the row of the chosen song
+    def highlight(row):
+        if row.name == target_index:
+            return ["background-color: #ffe08a; color: black; font-weight: bold"] * len(row)
+        return [""] * len(row)
+
+    st.dataframe(table.style.apply(highlight, axis=1), hide_index=True)
 
     st.info("Turn off shuffle and crossfade, and use an ad-free account, "
             "or the timing will drift.")
