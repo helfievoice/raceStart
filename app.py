@@ -115,4 +115,7 @@ if link:
     st.dataframe(table.style.apply(highlight, axis=1), hide_index=True)
 
     st.info("Turn off shuffle and crossfade, and use an ad-free account, "
-            "or the timing will drift.")
+            "or the timing will drift. All times are calculated from the song "
+            "lengths provided by Deezer and are for guidance only. No liability "
+            "is accepted for the accuracy of the timings or for any consequences "
+            "of their use.")
